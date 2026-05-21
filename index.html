@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Mochammad Wibowo Assariy</title>
+    <!-- Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Google: Inter untuk kesan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons untuk ikon-ikon antarmuka -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Palet warna light mode yang profesional
+                        primary: '#2563EB', // Biru
+                        primaryHover: '#1D4ED8',
+                        bgSoft: '#F8FAFC',
+                        textMain: '#0F172A',
+                        textMuted: '#64748B',
+                        borderLight: '#E2E8F0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #0F172A;
+            background-color: #ffffff;
+        }
+        /* Custom scrollbar untuk tampilan lebih bersih */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8; 
+        }
+        
+        /* Animasi sederhana untuk elemen yang muncul */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Delay untuk animasi bertahap */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 border-b border-borderLight transition-all duration-300" id="navbar">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold text-primary tracking-tight">M.Wibowo<span class="text-textMain">.</span></a>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-textMuted hover:text-primary transition-colors text-sm font-medium">Beranda</a>
+                    <a href="#experience" class="text-textMuted hover:text-primary transition-colors text-sm font-medium">Pengalaman</a>
+                    <a href="#projects" class="text-textMuted hover:text-primary transition-colors text-sm font-medium">Proyek</a>
+                    <a href="#articles" class="text-textMuted hover:text-primary transition-colors text-sm font-medium">Artikel</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-primary text-white rounded-full hover:bg-primaryHover transition-colors text-sm font-medium shadow-sm hover:shadow-md">Hubungi Saya</a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-textMuted hover:text-primary focus:outline-none">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-borderLight shadow-lg absolute w-full left-0">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-3 rounded-md text-base font-medium text-textMain hover:bg-bgSoft hover:text-primary">Beranda</a>
+                <a href="#experience" class="block px-3 py-3 rounded-md text-base font-medium text-textMain hover:bg-bgSoft hover:text-primary">Pengalaman</a>
+                <a href="#projects" class="block px-3 py-3 rounded-md text-base font-medium text-textMain hover:bg-bgSoft hover:text-primary">Proyek</a>
+                <a href="#articles" class="block px-3 py-3 rounded-md text-base font-medium text-textMain hover:bg-bgSoft hover:text-primary">Artikel</a>
+                <a href="#contact" class="block px-3 py-3 mt-4 text-center rounded-md text-base font-medium bg-primary text-white hover:bg-primaryHover">Hubungi Saya</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section Hero -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto overflow-hidden">
+        <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+            
+            <!-- Teks Hero -->
+            <div class="flex-1 text-center md:text-left z-10 fade-in-up">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-primary text-sm font-medium mb-6">
+                    👋 Halo, Selamat Datang
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-textMain tracking-tight">
+                    Saya <span class="text-primary">Mochammad Wibowo Assariy</span>,<br>
+                    Software Engineer.
+                </h1>
+                <p class="text-lg text-textMuted mb-8 max-w-2xl mx-auto md:mx-0 leading-relaxed">
+                    Saya memiliki passion dalam membangun aplikasi web yang efisien, mudah diukur, dan berpusat pada pengguna. Berpengalaman dalam menciptakan solusi digital yang menyelesaikan masalah dunia nyata.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#projects" class="px-8 py-3.5 bg-primary text-white rounded-full font-medium hover:bg-primaryHover transition-all shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 flex items-center justify-center gap-2">
+                        Lihat Proyek Saya <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-3.5 bg-white text-textMain border border-borderLight rounded-full font-medium hover:bg-bgSoft hover:border-gray-300 transition-all flex items-center justify-center gap-2">
+                        Unduh CV <i class="ph ph-download-simple"></i>
+                    </a>
+                </div>
+                
+                <!-- Link Sosial Media -->
+                <div class="mt-10 flex items-center justify-center md:justify-start gap-5">
+                    <a href="#" class="text-textMuted hover:text-primary transition-colors p-2 bg-bgSoft rounded-full hover:bg-blue-50"><i class="ph ph-github-logo text-2xl"></i></a>
+                    <a href="#" class="text-textMuted hover:text-primary transition-colors p-2 bg-bgSoft rounded-full hover:bg-blue-50"><i class="ph ph-linkedin-logo text-2xl"></i></a>
+                    <a href="#" class="text-textMuted hover:text-primary transition-colors p-2 bg-bgSoft rounded-full hover:bg-blue-50"><i class="ph ph-twitter-logo text-2xl"></i></a>
+                    <a href="#" class="text-textMuted hover:text-primary transition-colors p-2 bg-bgSoft rounded-full hover:bg-blue-50"><i class="ph ph-envelope-simple text-2xl"></i></a>
+                </div>
+            </div>
+
+            <!-- Gambar Hero -->
+            <div class="flex-1 relative fade-in-up delay-200 w-full max-w-md mx-auto md:max-w-none">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 mx-auto">
+                    <!-- Ornamen Latar -->
+                    <div class="absolute inset-0 bg-blue-100 rounded-full blur-3xl opacity-60 animate-pulse"></div>
+                    <div class="absolute -inset-4 border-2 border-dashed border-gray-200 rounded-full animate-[spin_60s_linear_infinite]"></div>
+                    <!-- Gambar Profil Utama -->
+                    <img src="https://placehold.co/400x400/2563EB/ffffff?text=Wibowo" alt="Foto Mochammad Wibowo Assariy" class="relative z-10 w-full h-full object-cover rounded-full shadow-2xl border-4 border-white">
+                    
+                    <!-- Lencana Mengambang -->
+                    <div class="absolute bottom-4 -left-4 bg-white p-3 rounded-2xl shadow-xl z-20 flex items-center gap-3 border border-gray-100 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                            <i class="ph ph-briefcase text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-textMuted font-medium">Pengalaman</p>
+                            <p class="text-sm font-bold text-textMain">5+ Tahun</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Pengalaman -->
+    <section id="experience" class="py-20 bg-bgSoft">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-textMain mb-4">Perjalanan Karir</h2>
+                <div class="w-16 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+                <p class="text-textMuted max-w-2xl mx-auto">Ringkasan pengalaman profesional saya dalam membangun produk digital berkualitas.</p>
+            </div>
+
+            <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-300 before:to-transparent">
+                
+                <!-- Item Pengalaman 1 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group fade-in-up">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-white border-4 border-primary shadow-md shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 relative left-0 md:left-1/2">
+                        <i class="ph ph-laptop text-primary"></i>
+                    </div>
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow ml-4 md:ml-0 md:group-odd:mr-auto md:group-even:ml-auto">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-textMain">Senior Frontend Engineer</h3>
+                            <span class="text-xs font-medium bg-blue-50 text-primary px-2.5 py-1 rounded-full">2021 - Sekarang</span>
+                        </div>
+                        <p class="text-sm font-medium text-textMuted mb-3">TechNova Solutions • Jakarta</p>
+                        <p class="text-textMuted text-sm leading-relaxed mb-4">Memimpin tim frontend dalam migrasi arsitektur monolitik ke micro-frontend menggunakan React dan Next.js. Meningkatkan performa aplikasi secara keseluruhan sebesar 40%.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded">React</span>
+                            <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded">Next.js</span>
+                            <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded">TypeScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Pengalaman 2 -->
+                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group fade-in-up delay-100">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-white border-4 border-gray-300 shadow-md shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 relative left-0 md:left-1/2">
+                        <i class="ph ph-code text-gray-500"></i>
+                    </div>
+                    <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow ml-4 md:ml-0 md:group-odd:mr-auto md:group-even:ml-auto">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-lg text-textMain">Web Developer</h3>
+                            <span class="text-xs font-medium bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full">2018 - 2021</span>
+                        </div>
+                        <p class="text-sm font-medium text-textMuted mb-3">Kreatif Digital Agency • Bandung</p>
+                        <p class="text-textMuted text-sm leading-relaxed mb-4">Mengembangkan berbagai website e-commerce dan landing page interaktif untuk klien lokal maupun internasional menggunakan ekosistem Vue.js.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded">Vue.js</span>
+                            <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded">Tailwind CSS</span>
+                            <span class="text-xs font-medium text-gray-600 bg-gray-100 px-2 py-1 rounded">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Proyek -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 fade-in-up">
+            <div class="max-w-2xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-textMain mb-4">Proyek Pilihan</h2>
+                <div class="w-16 h-1 bg-primary rounded-full mb-6 md:mb-0"></div>
+                <p class="text-textMuted mt-4">Beberapa karya terbaik yang menunjukkan kemampuan saya dalam memecahkan masalah teknis dan desain.</p>
+            </div>
+            <a href="#" class="inline-flex items-center gap-2 text-primary font-medium hover:text-primaryHover mt-6 md:mt-0 group">
+                Lihat Semua Proyek <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Proyek 1 -->
+            <div class="group bg-white rounded-2xl overflow-hidden border border-borderLight shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col fade-in-up">
+                <div class="relative overflow-hidden h-48">
+                    <img src="https://placehold.co/600x400/f1f5f9/64748b?text=Fintech+Dashboard" alt="Fintech Dashboard Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-textMain hover:bg-primary hover:text-white transition-colors"><i class="ph ph-link text-lg"></i></a>
+                            <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-textMain hover:bg-primary hover:text-white transition-colors"><i class="ph ph-github-logo text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="ph ph-folder text-primary text-xl"></i>
+                        <span class="text-xs font-semibold tracking-wider text-textMuted uppercase">Web App</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Sistem Manajemen Keuangan</h3>
+                    <p class="text-textMuted text-sm mb-4 flex-1">Dashboard admin lengkap untuk memantau transaksi, grafik pendapatan real-time, dan manajemen pengguna untuk startup fintech.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-gray-100">
+                        <span class="text-xs text-textMuted">React</span>
+                        <span class="text-xs text-textMuted">•</span>
+                        <span class="text-xs text-textMuted">Redux</span>
+                        <span class="text-xs text-textMuted">•</span>
+                        <span class="text-xs text-textMuted">Chart.js</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 2 -->
+            <div class="group bg-white rounded-2xl overflow-hidden border border-borderLight shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col fade-in-up delay-100">
+                <div class="relative overflow-hidden h-48">
+                    <img src="https://placehold.co/600x400/e0f2fe/0369a1?text=E-Commerce+Platform" alt="E-Commerce Project" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-textMain hover:bg-primary hover:text-white transition-colors"><i class="ph ph-link text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="ph ph-shopping-cart text-primary text-xl"></i>
+                        <span class="text-xs font-semibold tracking-wider text-textMuted uppercase">E-Commerce</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-textMain mb-2 group-hover:text-primary transition-colors">TokoOnline Modern</h3>
+                    <p class="text-textMuted text-sm mb-4 flex-1">Platform e-commerce yang cepat dengan fitur keranjang belanja, integrasi payment gateway, dan panel admin untuk penjual.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-gray-100">
+                        <span class="text-xs text-textMuted">Next.js</span>
+                        <span class="text-xs text-textMuted">•</span>
+                        <span class="text-xs text-textMuted">Tailwind</span>
+                        <span class="text-xs text-textMuted">•</span>
+                        <span class="text-xs text-textMuted">Stripe</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 3 -->
+            <div class="group bg-white rounded-2xl overflow-hidden border border-borderLight shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col fade-in-up delay-200">
+                <div class="relative overflow-hidden h-48">
+                    <img src="https://placehold.co/600x400/fcf6bd/78350f?text=Task+Manager" alt="Task Manager App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-textMain hover:bg-primary hover:text-white transition-colors"><i class="ph ph-github-logo text-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="ph ph-check-square-offset text-primary text-xl"></i>
+                        <span class="text-xs font-semibold tracking-wider text-textMuted uppercase">Mobile App</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Aplikasi Manajemen Tugas</h3>
+                    <p class="text-textMuted text-sm mb-4 flex-1">Aplikasi mobile lintas platform untuk membantu tim berkolaborasi, mengatur tenggat waktu, dan melacak kemajuan proyek bergaya Kanban.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-gray-100">
+                        <span class="text-xs text-textMuted">React Native</span>
+                        <span class="text-xs text-textMuted">•</span>
+                        <span class="text-xs text-textMuted">Firebase</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section Artikel -->
+    <section id="articles" class="py-20 bg-bgSoft">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-textMain mb-4">Tulisan Terbaru</h2>
+                <div class="w-16 h-1 bg-primary mx-auto rounded-full mb-6"></div>
+                <p class="text-textMuted max-w-2xl mx-auto">Saya suka berbagi pengetahuan dan pengalaman saya seputar pengembangan web dan teknologi.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Artikel 1 -->
+                <article class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-6 fade-in-up">
+                    <div class="sm:w-1/3 h-40 sm:h-auto rounded-xl overflow-hidden shrink-0">
+                        <img src="https://placehold.co/400x300/eff6ff/1e3a8a?text=React+Hooks" alt="Thumbnail Artikel" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex items-center gap-2 text-xs text-textMuted mb-2">
+                            <span>12 Mei 2026</span>
+                            <span>•</span>
+                            <span>5 min baca</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-textMain mb-3 hover:text-primary transition-colors"><a href="#">Memahami Custom Hooks di React Secara Mendalam</a></h3>
+                        <p class="text-textMuted text-sm line-clamp-2 mb-4">Panduan praktis tentang bagaimana membuat dan menggunakan custom hooks untuk membuat kode React Anda lebih bersih dan *reusable*.</p>
+                        <a href="#" class="text-primary text-sm font-semibold inline-flex items-center gap-1 group mt-auto w-max">
+                            Baca Selengkapnya <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Artikel 2 -->
+                <article class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row gap-6 fade-in-up delay-100">
+                    <div class="sm:w-1/3 h-40 sm:h-auto rounded-xl overflow-hidden shrink-0">
+                        <img src="https://placehold.co/400x300/fdf4ff/701a75?text=Tailwind+CSS" alt="Thumbnail Artikel" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center">
+                        <div class="flex items-center gap-2 text-xs text-textMuted mb-2">
+                            <span>28 April 2026</span>
+                            <span>•</span>
+                            <span>4 min baca</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-textMain mb-3 hover:text-primary transition-colors"><a href="#">Mengapa Saya Beralih ke Tailwind CSS?</a></h3>
+                        <p class="text-textMuted text-sm line-clamp-2 mb-4">Opini dan pengalaman pribadi saya setelah menggunakan *utility-first CSS framework* dalam proyek-proyek skala besar.</p>
+                        <a href="#" class="text-primary text-sm font-semibold inline-flex items-center gap-1 group mt-auto w-max">
+                            Baca Selengkapnya <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+            
+            <div class="text-center mt-12 fade-in-up delay-200">
+                <a href="#" class="inline-block px-6 py-3 bg-white border border-borderLight text-textMain font-medium rounded-full hover:bg-gray-50 transition-colors">Kunjungi Blog Saya</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Kontak -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="bg-primary rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-2xl fade-in-up">
+            <!-- Ornamen Dekoratif -->
+            <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+            <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-48 h-48 bg-black/10 rounded-full blur-xl"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1 text-center md:text-left text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Mari Berkolaborasi!</h2>
+                    <p class="text-blue-100 mb-8 max-w-md mx-auto md:mx-0">Apakah Anda memiliki proyek menarik atau peluang kerja? Jangan ragu untuk menyapa. Saya selalu terbuka untuk diskusi baru.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-center md:justify-start gap-3 text-white">
+                            <i class="ph ph-envelope-simple text-xl text-blue-200"></i>
+                            <a href="mailto:halo@wibowo.com" class="hover:underline">halo@wibowo.com</a>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-start gap-3 text-white">
+                            <i class="ph ph-map-pin text-xl text-blue-200"></i>
+                            <span>Jakarta, Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full max-w-md bg-white rounded-2xl p-6 shadow-lg">
+                    <form onsubmit="event.preventDefault(); showSuccessMessage();" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-textMain mb-1">Nama Anda</label>
+                            <input type="text" id="name" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-textMain mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm" placeholder="john@example.com" required>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-textMain mb-1">Pesan</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-sm resize-none" placeholder="Ceritakan tentang proyek Anda..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-textMain text-white py-3 rounded-lg font-medium hover:bg-black transition-colors flex justify-center items-center gap-2">
+                            Kirim Pesan <i class="ph ph-paper-plane-tilt"></i>
+                        </button>
+                    </form>
+                    
+                    <!-- Pesan Sukses (Sembunyi by default) -->
+                    <div id="success-message" class="hidden mt-4 p-3 bg-green-50 text-green-700 rounded-lg text-sm flex items-start gap-2">
+                        <i class="ph ph-check-circle text-lg mt-0.5"></i>
+                        <p>Pesan berhasil dikirim! Saya akan membalas secepatnya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-borderLight py-10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-2xl font-bold text-textMain tracking-tight">M.Wibowo<span class="text-primary">.</span></div>
+            <p class="text-sm text-textMuted text-center md:text-left">© 2026 Mochammad Wibowo Assariy. Seluruh hak cipta dilindungi.</p>
+            <div class="flex gap-4">
+                <a href="#" class="text-textMuted hover:text-primary transition-colors"><i class="ph ph-github-logo text-xl"></i></a>
+                <a href="#" class="text-textMuted hover:text-primary transition-colors"><i class="ph ph-linkedin-logo text-xl"></i></a>
+                <a href="#" class="text-textMuted hover:text-primary transition-colors"><i class="ph ph-dribbble-logo text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk interaktivitas -->
+    <script>
+        // Toggle Menu Mobile
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Efek Navbar saat scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-sm');
+                navbar.classList.replace('py-4', 'py-0'); // Mengurangi padding saat scroll jika ada
+            } else {
+                navbar.classList.remove('shadow-sm');
+            }
+        });
+
+        // Menutup mobile menu saat link diklik
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Fungsi simulasi kirim pesan
+        function showSuccessMessage() {
+            const form = document.querySelector('form');
+            const successMsg = document.getElementById('success-message');
+            
+            // Mengosongkan form
+            form.reset();
+            
+            // Menampilkan pesan sukses
+            successMsg.classList.remove('hidden');
+            
+            // Menyembunyikan pesan setelah 5 detik
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Animasi Scroll (Intersection Observer sederhana)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Pause animasi di awal agar berjalan saat di-scroll
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
